@@ -32,7 +32,7 @@ func (c *Client) GetProduct(ctx context.Context, params *GetProductParams, optio
 	return c.call(ctx, endpoints["get_product"], params.params(), options)
 }
 
-// GetSetHistory — Price history of any set number. Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its first a…
+// GetSetHistory — Price history of any set number. Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't p…
 //
 // GET /history
 func (c *Client) GetSetHistory(ctx context.Context, params *GetSetHistoryParams, options ...RequestOption) (*Response, error) {

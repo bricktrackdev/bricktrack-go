@@ -158,7 +158,7 @@ func (p *SearchSetsParams) params() []param {
 // TrackProductParams holds the parameters of TrackProduct (POST /products).
 // Required fields are plain values; optional fields are pointers (use bricktrack.String, bricktrack.Float, bricktrack.Bool) or nil slices and maps.
 type TrackProductParams struct {
-	// set number (75192) or LEGO product link
+	// set number (75192) or LEGO product link.
 	Product string `json:"product" api:"product,required"`
 	// LEGO store, e.g. com for lego.com/en-us. A product link sets it on its own. Allowed values: com, co.uk, de, fr. Default: "com".
 	Marketplace *string `json:"marketplace" api:"marketplace"`
@@ -200,11 +200,11 @@ type UpdateProductParams struct {
 	ID string `json:"id" api:"id,required"`
 	// Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
 	TargetPrice *float64 `json:"target_price" api:"target_price"`
-	// Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business. Default: 1440.
+	// Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.
 	IntervalMinutes *int64 `json:"interval_minutes" api:"interval_minutes"`
 	// Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)
 	AlertOnDrop *bool `json:"alert_on_drop" api:"alert_on_drop"`
-	// Stop checking (and charging) for now; false resumes
+	// Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)
 	Paused *bool `json:"paused" api:"paused"`
 }
 
